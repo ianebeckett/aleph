@@ -1,0 +1,26 @@
+{
+    "name": "Aleph",
+    "description": "Detect titles and thumbnails on YouTube that are being A/B tested or have recently been changed.",
+    "version": "1.0",
+    "manifest_version": 3,
+    "icons": {
+        "16": "icons/icon16.png",
+        "32": "icons/icon32.png",
+        "48": "icons/icon48.png",
+        "128": "icons/icon128.png"
+    },
+    "action": {
+        "default_popup": "popup.html",
+        "default_icon": "icons/icon32.png"
+    },
+    "content_scripts": [
+        {
+            "js": [
+                "dist/content.js"
+            ],
+            "matches": [
+                "https://www.youtube.com/*"
+            ]
+        }
+    ]
+}

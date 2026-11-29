@@ -1,0 +1,34 @@
+{
+    "name": "aleph",
+    "version": "1.0.0",
+    "description": "Detect titles and thumbnails on YouTube that are being A/B tested or have recently been changed.",
+    "homepage": "https://github.com/ianebeckett/aleph#readme",
+    "bugs": {
+        "url": "https://github.com/ianebeckett/aleph/issues"
+    },
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ianebeckett/aleph.git"
+    },
+    "license": "ISC",
+    "private": true,
+    "type": "module",
+    "directories": {
+        "doc": "docs"
+    },
+    "scripts": {
+        "dev": "npm run bundle -- --sourcemap --watch",
+        "typecheck": "tsc --noEmit",
+        "bundle": "esbuild src/content.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/content.js",
+        "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
+        "build": "npm run clean && npm run typecheck && npm run bundle"
+    },
+    "devDependencies": {
+        "@types/chrome": "0.3.9",
+        "esbuild": "0.28.2",
+        "typescript": "7.0.2"
+    },
+    "allowScripts": {
+        "esbuild@0.28.2": true
+    }
+}
