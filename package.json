@@ -20,13 +20,19 @@
         "dev": "npm run bundle -- --sourcemap --watch",
         "typecheck": "tsc --noEmit",
         "bundle": "esbuild src/content.ts --bundle --platform=browser --format=iife --target=es2022 --outfile=dist/content.js",
-        "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\"",
-        "build": "npm run clean && npm run typecheck && npm run bundle"
+        "test": "vitest run --config tests/vitest.config.ts",
+        "test:integration": "npm run bundle && vitest run --config tests/vitest.integration.config.ts",
+        "build": "npm run clean && npm run typecheck && npm run bundle",
+        "clean": "node -e \"require('node:fs').rmSync('dist', { recursive: true, force: true })\""
     },
     "devDependencies": {
         "@types/chrome": "0.3.9",
+        "@types/node": "22.20.7",
         "esbuild": "0.28.2",
-        "typescript": "7.0.2"
+        "jsdom": "29.1.1",
+        "playwright": "1.65.1",
+        "typescript": "7.0.2",
+        "vitest": "5.1.2"
     },
     "allowScripts": {
         "esbuild@0.28.2": true

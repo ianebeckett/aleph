@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Local video card fixture</title>
+    <style>
+        body { font-family: sans-serif; }
+        ytd-rich-item-renderer { display: block; margin: 12px; }
+        .ytLockupViewModelContentImage img, video { width: 160px; height: 90px; }
+        yt-touch-feedback-shape { display: block; width: 160px; padding: 8px; background: #eee; }
+        [role="button"] { display: inline-block; padding: 8px; }
+        #outside { padding: 12px; }
+    </style>
+    <!-- Install the listener before inserting any cards. -->
+    <script src="/content.js"></script>
+</head>
+<body>
+    <div id="cards"></div>
+    <!-- YouTube places this overlay outside the original card's DOM subtree. -->
+    <div id="video-preview">
+        <ytd-video-preview>
+            <a class="ytdVideoPreviewMediaContainerLink" href="/watch?pp=preview&amp;v=8mAITcNt710">
+                <div><video></video><button class="preview-control">Pause</button></div>
+            </a>
+        </ytd-video-preview>
+    </div>
+    <div id="movie_player"><button>Play</button></div>
+    <div id="outside">Outside any video card</div>
+    <template id="card-template">
+        <ytd-rich-item-renderer>
+            <div class="ytLockupViewModelHost">
+                <yt-touch-feedback-shape>Card feedback area</yt-touch-feedback-shape>
+                <a class="ytLockupViewModelContentImage"><img alt="Static thumbnail"></a>
+                <div class="ytLockupViewModelMetadata">
+                    <div class="ytLockupMetadataViewModelAvatar"><div role="button" tabindex="0">Avatar</div></div>
+                    <h3><a class="ytLockupMetadataViewModelTitle"><span></span></a></h3>
+                    <a class="channel" href="/@channel">Channel</a>
+                    <div class="ytLockupMetadataViewModelMenuButton"><button>More actions</button></div>
+                </div>
+            </div>
+        </ytd-rich-item-renderer>
+    </template>
+    <script>
+        for (const [id, videoId, title] of [
+            ["other", "other-video", "Other title"],
+            ["target", "8mAITcNt710", "  Expected title  "],
+        ]) {
+            const card = document.querySelector("#card-template").content.firstElementChild.cloneNode(true);
+            card.id = id;
+            const href = `/watch?v=${videoId}&pp=card`;
+            card.querySelector(".ytLockupViewModelContentImage").href = href;
+            card.querySelector(".ytLockupMetadataViewModelTitle").href = href;
+            card.querySelector("h3 span").textContent = title;
+            card.querySelector("img").src = `/thumbnail.svg?video=${videoId}`;
+            card.querySelector("yt-touch-feedback-shape").addEventListener("click", () => {
+                location.href = href;
+            });
+            card.querySelector("[role=button]").addEventListener("click", () => {
+                location.href = "/@channel";
+            });
+            document.querySelector("#cards").append(card);
+        }
+        // Model page handlers that stop bubbling without cancelling navigation.
+        for (const target of document.querySelectorAll("a, yt-touch-feedback-shape, button, [role=button]")) {
+            target.addEventListener("click", event => event.stopPropagation());
+        }
+        document.querySelector(".preview-control").addEventListener("click", event => event.preventDefault());
+    </script>
+</body>
+</html>

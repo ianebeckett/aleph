@@ -1,4 +1,3 @@
 # Aleph
 
-A Chrome extension for detecting recently observed YouTube title and thumbnail
-variants.
+Detect titles and thumbnails on YouTube that are being A/B tested or have recently been changed.
